@@ -22,7 +22,7 @@ describe('isGeldigMailadres', () => {
 
   describe('gewone adressen', () => {
     it.each([
-      'contractmanagement@transdev.nl',
+      'contractmanagement@klant.voorbeeld.nl',
       'uitvraag@mcm2mail.nl',
       'voornaam.achternaam@bedrijf.co.uk',
       'info@sub.domein.example.com',

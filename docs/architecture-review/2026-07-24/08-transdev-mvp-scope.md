@@ -59,7 +59,7 @@
 4. **Elke mutatie is een `audit.audit_event`-regel**, inclusief het certificaat-uploadmoment (zie nieuwe sectie hieronder).
 5. **Exports zijn zelf ook auditbaar en tenant-gescopet.**
 6. **Reminders mogen nooit naar het verkeerde e-mailadres of de verkeerde tenant gaan.**
-7. **Nieuw, uit de beantwoorde vragen:** verzending gebeurt via Transdev's eigen SMTP-server namens `contractmanagement@transdev.nl` — de SMTP-credentials zijn een gevoelig gegeven dat op dezelfde manier behandeld moet worden als de databasewachtwoorden elders in dit project (nooit hardcoded, nooit gecommit, via omgevingsvariabelen — zie MCM2-CLAUDE.md Guardrails-checklist).
+7. **Nieuw, uit de beantwoorde vragen:** verzending gebeurt via Transdev's eigen SMTP-server namens `contractmanagement@klant.voorbeeld.nl` — de SMTP-credentials zijn een gevoelig gegeven dat op dezelfde manier behandeld moet worden als de databasewachtwoorden elders in dit project (nooit hardcoded, nooit gecommit, via omgevingsvariabelen — zie MCM2-CLAUDE.md Guardrails-checklist).
 
 ## Vragenlijst-ontwerp — geconcretiseerd (was: "5 vragen", nu: concreet vraagtype-ontwerp)
 
@@ -83,7 +83,7 @@ Het "initieel vijf vragen"-uitgangspunt blijft staan, maar de vijf vragen zijn n
 Ongewijzigd t.o.v. eerdere versie. Schaal nu bekend: **circa 50 vendors** (OV-5 beantwoord) — ruim binnen handmatige CRUD-invoer, geen bulk-import nodig voor de pilot.
 
 **Journey B — Beheerder start jaarlijkse survey**
-Beheerder selecteert de template (versie 1, mix van vraagtype A/B) → selecteert vendors → start de ronde → systeem genereert per vendor een uniek, 30-dagen-tijdgebonden token → verstuurt uitnodiging via Transdev's SMTP namens `contractmanagement@transdev.nl`.
+Beheerder selecteert de template (versie 1, mix van vraagtype A/B) → selecteert vendors → start de ronde → systeem genereert per vendor een uniek, 30-dagen-tijdgebonden token → verstuurt uitnodiging via Transdev's SMTP namens `contractmanagement@klant.voorbeeld.nl`.
 
 **Journey C — Leverancier vult survey in**
 Ontvangt e-mail → opent link (geen login) → beantwoordt vraagtype-A-vragen (met verplichte toelichting bij "Not applicable") → uploadt certificaat bij vraagtype B → dient in, **eenmalig en definitief** (OV-3) → link direct ongeldig voor verdere wijziging (niet pas na 30 dagen als al ingediend is).
@@ -102,7 +102,7 @@ Ongewijzigd.
 | AC11 (nieuw) | Response-link is na 30 dagen serverzijdig ongeldig, ongeacht of deze al bezocht is. |
 | AC12 (nieuw) | Na één succesvolle indiening is dezelfde link niet meer bruikbaar voor een nieuwe/gewijzigde inzending — geen enkele repeat-submit mogelijk. |
 | AC13 (nieuw) | Een geüpload certificaat (pdf/png/jpg) is uitsluitend bereikbaar via hetzelfde token als de bijbehorende response, nooit via een ander token of een directe/geraden bestands-URL. |
-| AC14 (nieuw) | Uitgaande e-mail wordt verstuurd namens `contractmanagement@transdev.nl` via de door Transdev aangeleverde SMTP-credentials, nooit via een ander/AWS-eigen afzenderadres voor déze pilot. |
+| AC14 (nieuw) | Uitgaande e-mail wordt verstuurd namens `contractmanagement@klant.voorbeeld.nl` via de door Transdev aangeleverde SMTP-credentials, nooit via een ander/AWS-eigen afzenderadres voor déze pilot. |
 
 ## Expliciete open klantvragen — status bijgewerkt
 
@@ -116,7 +116,7 @@ Ongewijzigd.
 | OV-6 (nieuw) | Is een toelichting bij `Confirm`/`Do not confirm` optioneel of ook verplicht? | Aangenomen als optioneel; te bevestigen. |
 | OV-7 (nieuw) | Is een bestandsgrootte-limiet, virusscan, of certificaat-inhoudsvalidatie vereist voor de pilot, of volstaat "ontvangen en opgeslagen"? | Bepaalt of MinIO/S3-opslag alleen (eenvoudig) of ook een scanstap (zie MCM2-CLAUDE.md's reeds geplande "malware-scan op uploads", tot nu toe alleen procedureel) nodig is vóór 1 september. |
 | OV-8 (nieuw) | Welke van de vijf vragen zijn vraagtype A (keuze) versus vraagtype B (upload)? Is er meer dan één upload-vraag? | Bepaalt het exacte template-schema-ontwerp. |
-| OV-9 (nieuw) | SMTP-details (host, poort, authenticatiemethode, TLS) voor `contractmanagement@transdev.nl` | Genoemd als "volgen" — expliciet nog te ontvangen, blokkeert Journey B/C tot deze binnen zijn. |
+| OV-9 (nieuw) | SMTP-details (host, poort, authenticatiemethode, TLS) voor `contractmanagement@klant.voorbeeld.nl` | Genoemd als "volgen" — expliciet nog te ontvangen, blokkeert Journey B/C tot deze binnen zijn. |
 
 ## Vertrouwenspositie t.o.v. bestaande code/database
 

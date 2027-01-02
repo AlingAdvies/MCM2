@@ -18,7 +18,7 @@ import type { MailConfig } from './mail.config';
  * Wat een leverancier ziet:
  *
  *   Van:      Transdev via MCM2 <uitvraag@mcm2mail.nl>
- *   Reply-To: contractmanagement@transdev.nl
+ *   Reply-To: contractmanagement@klant.voorbeeld.nl
  *
  * De klantnaam zit in de display name, het adres blijft van het platform. Zo is
  * de klant herkenbaar (Issue #13) zonder dat we zijn domein nodig hebben — en

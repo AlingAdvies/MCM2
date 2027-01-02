@@ -4,7 +4,7 @@ import { leesNieuweTenant } from './platform-invoer';
 const GELDIG = {
   naam: 'Transdev',
   adminNaam: 'Jan de Vries',
-  adminEmail: 'jan@transdev.nl',
+  adminEmail: 'jan@klant.voorbeeld.nl',
 };
 
 describe('leesNieuweTenant', () => {
@@ -12,10 +12,12 @@ describe('leesNieuweTenant', () => {
     it('neemt een geldig adres over', () => {
       const invoer = leesNieuweTenant({
         ...GELDIG,
-        antwoordEmail: 'contractmanagement@transdev.nl',
+        antwoordEmail: 'contractmanagement@klant.voorbeeld.nl',
       });
 
-      expect(invoer.antwoordEmail).toBe('contractmanagement@transdev.nl');
+      expect(invoer.antwoordEmail).toBe(
+        'contractmanagement@klant.voorbeeld.nl',
+      );
     });
 
     it('staat plusadressering toe', () => {
@@ -24,10 +26,12 @@ describe('leesNieuweTenant', () => {
       // een randgeval maar de manier waarop we het systeem aantoonbaar maken.
       const invoer = leesNieuweTenant({
         ...GELDIG,
-        antwoordEmail: 'contractmanagement+mcm2@transdev.nl',
+        antwoordEmail: 'contractmanagement+mcm2@klant.voorbeeld.nl',
       });
 
-      expect(invoer.antwoordEmail).toBe('contractmanagement+mcm2@transdev.nl');
+      expect(invoer.antwoordEmail).toBe(
+        'contractmanagement+mcm2@klant.voorbeeld.nl',
+      );
     });
 
     it.each([
@@ -49,7 +53,7 @@ describe('leesNieuweTenant', () => {
       ['zonder apenstaartje', 'geen-adres'],
       ['zonder domein', 'iemand@'],
       ['zonder punt in het domein', 'iemand@localhost'],
-      ['met een spatie', 'ie mand@transdev.nl'],
+      ['met een spatie', 'ie mand@klant.voorbeeld.nl'],
     ])('weigert een adres %s', (_omschrijving, waarde) => {
       expect(() =>
         leesNieuweTenant({ ...GELDIG, antwoordEmail: waarde }),
@@ -80,7 +84,7 @@ describe('leesNieuweTenant', () => {
 
       expect(invoer.naam).toBe('Transdev');
       expect(invoer.adminNaam).toBe('Jan de Vries');
-      expect(invoer.adminEmail).toBe('jan@transdev.nl');
+      expect(invoer.adminEmail).toBe('jan@klant.voorbeeld.nl');
     });
 
     it.each(['naam', 'adminNaam', 'adminEmail'])(

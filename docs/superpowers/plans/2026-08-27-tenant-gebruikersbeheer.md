@@ -459,10 +459,10 @@ import { leesNieuwLid, leesRolWijziging } from './tenant-leden-invoer';
 describe('leesNieuwLid', () => {
   it('accepteert een geldig e-mailadres en rol', () => {
     const invoer = leesNieuwLid({
-      email: 'collega@transdev.nl',
+      email: 'collega@klant.voorbeeld.nl',
       rol: 'user',
     });
-    expect(invoer).toEqual({ email: 'collega@transdev.nl', rol: 'user' });
+    expect(invoer).toEqual({ email: 'collega@klant.voorbeeld.nl', rol: 'user' });
   });
 
   it('weigert een ongeldig e-mailadres', () => {
@@ -472,13 +472,13 @@ describe('leesNieuwLid', () => {
 
   it('weigert een onbekende rol', () => {
     expect(() =>
-      leesNieuwLid({ email: 'collega@transdev.nl', rol: 'superadmin' }),
+      leesNieuwLid({ email: 'collega@klant.voorbeeld.nl', rol: 'superadmin' }),
     ).toThrow(InvoerFout);
   });
 
   it('weigert de rol support — die wordt nooit via deze route gezet', () => {
     expect(() =>
-      leesNieuwLid({ email: 'collega@transdev.nl', rol: 'support' }),
+      leesNieuwLid({ email: 'collega@klant.voorbeeld.nl', rol: 'support' }),
     ).toThrow(InvoerFout);
   });
 });
@@ -597,7 +597,7 @@ describe('TenantLedenService', () => {
 
   it('nodigt een nieuw e-mailadres uit met een token', async () => {
     const resultaat = await service.uitnodigen(tenantId, {
-      email: 'nieuw@transdev.nl',
+      email: 'nieuw@klant.voorbeeld.nl',
       rol: 'user',
     });
 
@@ -606,10 +606,10 @@ describe('TenantLedenService', () => {
   });
 
   it('weigert een e-mailadres met een al-actieve membership in dezelfde tenant', async () => {
-    await service.uitnodigen(tenantId, { email: 'dubbel@transdev.nl', rol: 'user' });
+    await service.uitnodigen(tenantId, { email: 'dubbel@klant.voorbeeld.nl', rol: 'user' });
 
     await expect(
-      service.uitnodigen(tenantId, { email: 'dubbel@transdev.nl', rol: 'reviewer' }),
+      service.uitnodigen(tenantId, { email: 'dubbel@klant.voorbeeld.nl', rol: 'reviewer' }),
     ).rejects.toThrow(ConflictException);
   });
 
@@ -621,13 +621,13 @@ describe('TenantLedenService', () => {
 
   it('nodigt een eerder ingetrokken gebruiker opnieuw uit door de bestaande rij bij te werken', async () => {
     const eerste = await service.uitnodigen(tenantId, {
-      email: 'herstel@transdev.nl',
+      email: 'herstel@klant.voorbeeld.nl',
       rol: 'reviewer',
     });
     await service.intrekken(tenantId, eerste.userId, adminUserId);
 
     const tweede = await service.uitnodigen(tenantId, {
-      email: 'herstel@transdev.nl',
+      email: 'herstel@klant.voorbeeld.nl',
       rol: 'user',
     });
 
@@ -637,7 +637,7 @@ describe('TenantLedenService', () => {
 
   it('wijzigt de rol van een bestaand lid', async () => {
     const lid = await service.uitnodigen(tenantId, {
-      email: 'wijzig@transdev.nl',
+      email: 'wijzig@klant.voorbeeld.nl',
       rol: 'reviewer',
     });
 
@@ -663,7 +663,7 @@ describe('TenantLedenService', () => {
 
   it('trekt een gebruiker in zonder de rij te verwijderen', async () => {
     const lid = await service.uitnodigen(tenantId, {
-      email: 'intrek@transdev.nl',
+      email: 'intrek@klant.voorbeeld.nl',
       rol: 'reviewer',
     });
     await service.intrekken(tenantId, lid.userId, adminUserId);
@@ -998,7 +998,7 @@ describe('POST /tenant/leden', () => {
     const respons = await request(app.getHttpServer())
       .post('/tenant/leden')
       .set('Cookie', cookieAdmin)
-      .send({ email: 'nieuw@transdev.nl', rol: 'user' });
+      .send({ email: 'nieuw@klant.voorbeeld.nl', rol: 'user' });
 
     expect(respons.status).toBe(201);
     expect(respons.body.uitnodigingslink).toContain('uitnodiging=');
@@ -1008,7 +1008,7 @@ describe('POST /tenant/leden', () => {
     const respons = await request(app.getHttpServer())
       .post('/tenant/leden')
       .set('Cookie', cookieReviewer)
-      .send({ email: 'x@transdev.nl', rol: 'user' });
+      .send({ email: 'x@klant.voorbeeld.nl', rol: 'user' });
 
     expect(respons.status).toBe(403);
   });
@@ -1017,7 +1017,7 @@ describe('POST /tenant/leden', () => {
     const respons = await request(app.getHttpServer())
       .post('/tenant/leden')
       .set('Cookie', cookieUser)
-      .send({ email: 'x@transdev.nl', rol: 'reviewer' });
+      .send({ email: 'x@klant.voorbeeld.nl', rol: 'reviewer' });
 
     expect(respons.status).toBe(403);
   });
@@ -1298,7 +1298,7 @@ describe('verstuurAanTenantLid', () => {
     const verzender = new UitnodigingVerzender(kanaal);
 
     const uitkomst = await verzender.verstuurAanTenantLid({
-      ontvanger: 'collega@transdev.nl',
+      ontvanger: 'collega@klant.voorbeeld.nl',
       tenantNaam: 'Transdev',
       rol: 'user',
       link: 'https://mcm2.example.nl/api/backend/auth/login?uitnodiging=abc',
@@ -1458,7 +1458,7 @@ test.describe('Tenant-ledenbeheer', () => {
     await page.goto('/beheer/leden');
 
     await page.getByTestId('nodig-lid-uit').click();
-    await page.getByLabel('E-mailadres').fill('nieuw-collega@transdev.nl');
+    await page.getByLabel('E-mailadres').fill('nieuw-collega@klant.voorbeeld.nl');
     await page.getByLabel('Rol').selectOption('user');
     await page.getByRole('button', { name: 'Uitnodigen' }).click();
 

@@ -126,7 +126,7 @@ testknop merkt de beheerder dat pas wanneer zeventien leveranciers geen uitnodig
 en dan is niet te zien of de mail niet verstuurd is of niet aangekomen.
 
 **De reden dat dit per tenant is en niet één centrale instelling:** Transdev wil dat de
-uitnodiging van `contractmanagement@transdev.nl` komt (Issue #13). Een leverancier die een
+uitnodiging van `contractmanagement@klant.voorbeeld.nl` komt (Issue #13). Een leverancier die een
 mail krijgt van een hem onbekend platform, klikt niet op de link — of hij meldt hem als
 phishing. Dat is geen cosmetische wens maar de voorwaarde waaronder de vragenlijst überhaupt
 ingevuld wordt.

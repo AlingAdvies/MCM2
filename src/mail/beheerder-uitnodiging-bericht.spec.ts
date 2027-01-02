@@ -1,7 +1,7 @@
 import { stelBeheerderUitnodigingSamen } from './beheerder-uitnodiging-bericht';
 
 const BASIS = {
-  ontvanger: 'beheerder@transdev.nl',
+  ontvanger: 'beheerder@klant.voorbeeld.nl',
   beheerderNaam: 'Jan de Vries',
   tenantNaam: 'Transdev',
   link: 'https://mcm2.example.nl/auth/login?uitnodiging=abc123',
@@ -84,7 +84,7 @@ describe('beheerder-uitnodigingsbericht', () => {
 
     it('gaat naar het opgegeven adres', () => {
       expect(stelBeheerderUitnodigingSamen(BASIS).aan).toBe(
-        'beheerder@transdev.nl',
+        'beheerder@klant.voorbeeld.nl',
       );
     });
   });

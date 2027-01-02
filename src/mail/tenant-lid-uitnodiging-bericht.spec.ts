@@ -1,7 +1,7 @@
 import { stelTenantLidUitnodigingSamen } from './tenant-lid-uitnodiging-bericht';
 
 const BASIS = {
-  ontvanger: 'collega@transdev.nl',
+  ontvanger: 'collega@klant.voorbeeld.nl',
   tenantNaam: 'Transdev',
   rol: 'user',
   link: 'https://mcm2.example.nl/api/backend/auth/login?uitnodiging=abc123',
@@ -85,7 +85,7 @@ describe('tenant-lid-uitnodigingsbericht', () => {
 
     it('gaat naar het opgegeven adres', () => {
       expect(stelTenantLidUitnodigingSamen(BASIS).aan).toBe(
-        'collega@transdev.nl',
+        'collega@klant.voorbeeld.nl',
       );
     });
   });
