@@ -101,7 +101,7 @@ afzenderadres moet van ons zijn, anders werkt het niet. Die twee zijn te verenig
 
 ```
 Van:      Transdev via MCM2 <uitvraag@[verzenddomein]>
-Reply-To: contractmanagement@transdev.nl
+Reply-To: contractmanagement@klant.voorbeeld.nl
 ```
 
 In de lijstweergave van vrijwel elke mailclient staat alleen de display name: **"Transdev via
@@ -115,7 +115,7 @@ dat certificaat niet" komen terecht bij de enige partij die ze kan beantwoorden.
 
 ### Wat níét kan, en waarom dat goed is
 
-`contractmanagement@transdev.nl` als **afzenderadres** vraagt dat Transdev ons opneemt in zijn
+`contractmanagement@klant.voorbeeld.nl` als **afzenderadres** vraagt dat Transdev ons opneemt in zijn
 SPF, ons met zijn DKIM-sleutel laat ondertekenen, en dat zijn DMARC-beleid dat accepteert. Bij
 een organisatie van die omvang staat DMARC vrijwel zeker op `reject`.
 
@@ -128,14 +128,14 @@ zonder toestemming, dan kon iedereen namens `transdev.nl` mailen.
 |---|---|---|
 | **1. Display name** | `Transdev via MCM2 <uitvraag@…>` | Niets |
 | **2. Reply-To** | Antwoorden gaan naar de klant | Niets |
-| **3. Gedelegeerd subdomein** | `noreply@mcm2.transdev.nl` | DNS-records aanleveren |
+| **3. Gedelegeerd subdomein** | `noreply@mcm2.klant.voorbeeld.nl` | DNS-records aanleveren |
 
 **Besluit: 1+2 nu, 3 op verzoek.** Variant 3 gebruikt een subdomein dat de klant aan ons
 delegeert — nooit het hoofddomein. Het vraagt een traject met hun IT-afdeling én een Resend
 Pro-plan (10 domeinen in plaats van 1), dus het is een bewuste upgrade en geen startvoorwaarde.
 
 **Wat dit betekent voor Issue #13.** Dat issue vraagt letterlijk dat de mail *van*
-`contractmanagement@transdev.nl` komt. Met 1+2 is de herkenbaarheid ingevuld, het adres niet.
+`contractmanagement@klant.voorbeeld.nl` komt. Met 1+2 is de herkenbaarheid ingevuld, het adres niet.
 Dat verschil moet vooraf met Transdev besproken worden — niet nadat de eerste ronde de deur
 uit is.
 

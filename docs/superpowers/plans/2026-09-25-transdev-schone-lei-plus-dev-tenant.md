@@ -16,7 +16,7 @@ in uit te proberen zonder klantdata te raken.
   13 survey-rondes (`survey_run`), 26 responses (`survey_response`), 0
   vendor-engagements.
 - Gebruikers: 2 actieve leden (beide van de eigenaar: `support` +
-  `admin`/Cor), 5 ingetrokken (waaronder de twee enige `@transdev.nl`-
+  `admin`/Cor), 5 ingetrokken (waaronder de twee enige `@klant.voorbeeld.nl`-
   adressen — nooit succesvol via Entra ingelogd). **Geen levend
   klantgebruik in de gebruikerslijst.**
 - Referentie-export al gemaakt or 25-09: `transdev-export-vendors-2026-09-25.json`,

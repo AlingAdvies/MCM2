@@ -21,7 +21,7 @@ herkenbaar aan de afzendernaam; het adres blijft van het platform:
 
 ```
 Van:      "Transdev via MCM2" <uitvraag@send.myvendormanager.nl>
-Reply-To: contractmanagement@transdev.nl
+Reply-To: contractmanagement@klant.voorbeeld.nl
 ```
 
 Waarom niet het adres van de klant zelf: dat vraagt dat de klant ons in zijn SPF opneemt en

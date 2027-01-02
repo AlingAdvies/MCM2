@@ -452,7 +452,7 @@ allebei met de mogelijkheid de rest van de organisatie erbij te halen.
 **Dit is de fase met een externe afhankelijkheid en hoort daarom apart.**
 
 Issue #13 (SMTP via Transdev) en OV-9 uit de klantvragen staan allebei nog open: de
-SMTP-gegevens van `contractmanagement@transdev.nl` zijn er niet.
+SMTP-gegevens van `contractmanagement@klant.voorbeeld.nl` zijn er niet.
 
 **Maar dat blokkeert minder dan gedacht.** Op 2026-08-03 nagekeken in
 `C:\dev\Work\jouwcontractmanager`, op aanwijzing van de eigenaar: daar draait een werkende

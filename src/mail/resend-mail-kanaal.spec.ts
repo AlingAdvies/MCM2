@@ -47,7 +47,7 @@ const CONFIG: MailConfig = {
 const BERICHT: MailBericht = {
   aan: 'chris+demo-vendor1@gmail.com',
   afzenderNaam: 'Transdev via MCM2',
-  antwoordAan: 'contractmanagement@transdev.nl',
+  antwoordAan: 'contractmanagement@klant.voorbeeld.nl',
   onderwerp: 'Uitnodiging vragenlijst',
   tekst: 'Vul de vragenlijst in via de link.',
 };
@@ -95,7 +95,9 @@ describe('ResendMailKanaal', () => {
       await kanaal.verstuur(BERICHT);
 
       expect(verstuurMock).toHaveBeenCalledWith(
-        expect.objectContaining({ replyTo: 'contractmanagement@transdev.nl' }),
+        expect.objectContaining({
+          replyTo: 'contractmanagement@klant.voorbeeld.nl',
+        }),
       );
     });
 

@@ -54,7 +54,7 @@ meeste roadmap-aandacht naartoe gaat.
 ## Besluiten (23-08)
 
 **Onboarding Transdev-tenant — vastgesteld.** De eigenaar nodigt zichzelf
-(`kees@transdev.nl`) als platformbeheerder uit als tenant-admin voor de
+(`kees@klant.voorbeeld.nl`) als platformbeheerder uit als tenant-admin voor de
 Transdev-tenant, via het bestaande uitnodigingstoken-mechanisme
 (`src/auth/uitnodigingstoken.ts`, migratie 0024). Geen nieuwe code nodig:
 een platformbeheerder genereert een uitnodiging, de ontvanger klikt de
@@ -67,7 +67,7 @@ tijdens de pilot tokens moeten kunnen versturen.
 verstuurt platform-breed al via Resend
 (`Van: Transdev via MCM2 <uitvraag@mcm2mail.nl>`,
 `Reply-To: <tenant-antwoordadres>`) — zie `src/mail/resend-mail-kanaal.ts`.
-Zet het tenant-antwoordadres op `contractmanagement@transdev.nl` en
+Zet het tenant-antwoordadres op `contractmanagement@klant.voorbeeld.nl` en
 antwoorden van leveranciers komen daar vanzelf terecht. Er is geen eigen
 SMTP-verbinding tot een `transdev.nl`-mailbox nodig — dat was precies de
 vraag die als OV-9 openstond.
@@ -75,7 +75,7 @@ vraag die als OV-9 openstond.
 **Onbevestigd, te checken bij de eerste testlogin (geen codevraag):** of
 Entra External ID zonder extra configuratie elk domein bij self-service
 signup accepteert. Geen aanwijzing in de repo dat er een domein-restrictie
-staat, maar niet gemeten — bevestigen bij `kees@transdev.nl`'s eerste
+staat, maar niet gemeten — bevestigen bij `kees@klant.voorbeeld.nl`'s eerste
 login in plaats van aannemen.
 
 ## Wat de pilot nodig heeft — een voorlopige lijst

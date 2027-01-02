@@ -17,7 +17,7 @@ import {
 const CONTEXT = {
   tenantNaam: 'Transdev',
   vragenlijstNaam: 'Jaarlijkse IT-risicovragenlijst',
-  antwoordAan: 'contractmanagement@transdev.nl',
+  antwoordAan: 'contractmanagement@klant.voorbeeld.nl',
 };
 
 function uitnodiging(
@@ -99,7 +99,7 @@ describe('UitnodigingVerzender', () => {
 
       expect(kanaal.laatste?.afzenderNaam).toBe('Transdev via MCM2');
       expect(kanaal.laatste?.antwoordAan).toBe(
-        'contractmanagement@transdev.nl',
+        'contractmanagement@klant.voorbeeld.nl',
       );
     });
 
@@ -309,7 +309,7 @@ describe('UitnodigingVerzender', () => {
       const verzender = new UitnodigingVerzender(kanaal);
 
       const uitkomst = await verzender.verstuurAanTenantLid({
-        ontvanger: 'collega@transdev.nl',
+        ontvanger: 'collega@klant.voorbeeld.nl',
         tenantNaam: 'Transdev',
         rol: 'user',
         link: 'https://mcm2.example.nl/api/backend/auth/login?uitnodiging=abc',
@@ -324,7 +324,7 @@ describe('UitnodigingVerzender', () => {
       const verzender = new UitnodigingVerzender(new LogMailKanaal());
 
       const uitkomst = await verzender.verstuurAanTenantLid({
-        ontvanger: 'collega@transdev.nl',
+        ontvanger: 'collega@klant.voorbeeld.nl',
         tenantNaam: 'Transdev',
         rol: 'reviewer',
         link: 'https://mcm2.example.nl/api/backend/auth/login?uitnodiging=abc',
@@ -339,7 +339,7 @@ describe('UitnodigingVerzender', () => {
       const verzender = new UitnodigingVerzender(new FalendKanaal(new Set()));
 
       const uitkomst = await verzender.verstuurAanTenantLid({
-        ontvanger: 'collega@transdev.nl',
+        ontvanger: 'collega@klant.voorbeeld.nl',
         tenantNaam: 'Transdev',
         rol: 'admin',
         link: 'https://mcm2.example.nl/api/backend/auth/login?uitnodiging=abc',
@@ -351,11 +351,11 @@ describe('UitnodigingVerzender', () => {
 
     it('geeft de reden mee bij een mislukte verzending', async () => {
       const verzender = new UitnodigingVerzender(
-        new FalendKanaal(new Set(['collega@transdev.nl'])),
+        new FalendKanaal(new Set(['collega@klant.voorbeeld.nl'])),
       );
 
       const uitkomst = await verzender.verstuurAanTenantLid({
-        ontvanger: 'collega@transdev.nl',
+        ontvanger: 'collega@klant.voorbeeld.nl',
         tenantNaam: 'Transdev',
         rol: 'user',
         link: 'https://mcm2.example.nl/api/backend/auth/login?uitnodiging=abc',

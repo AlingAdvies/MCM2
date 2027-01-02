@@ -4,12 +4,12 @@ import { leesNieuwLid, leesRolWijziging } from './tenant-leden-invoer';
 describe('leesNieuwLid', () => {
   it('accepteert een geldig e-mailadres, naam en rol', () => {
     const invoer = leesNieuwLid({
-      email: 'collega@transdev.nl',
+      email: 'collega@klant.voorbeeld.nl',
       naam: 'Collega Naam',
       rol: 'user',
     });
     expect(invoer).toEqual({
-      email: 'collega@transdev.nl',
+      email: 'collega@klant.voorbeeld.nl',
       naam: 'Collega Naam',
       rol: 'user',
     });
@@ -17,7 +17,7 @@ describe('leesNieuwLid', () => {
 
   it('knipt spaties aan het begin en eind van de naam', () => {
     const invoer = leesNieuwLid({
-      email: 'collega@transdev.nl',
+      email: 'collega@klant.voorbeeld.nl',
       naam: '  Collega Naam  ',
       rol: 'user',
     });
@@ -26,20 +26,24 @@ describe('leesNieuwLid', () => {
 
   it('weigert een ontbrekende naam', () => {
     expect(() =>
-      leesNieuwLid({ email: 'collega@transdev.nl', rol: 'user' }),
+      leesNieuwLid({ email: 'collega@klant.voorbeeld.nl', rol: 'user' }),
     ).toThrow(InvoerFout);
   });
 
   it('weigert een lege naam', () => {
     expect(() =>
-      leesNieuwLid({ email: 'collega@transdev.nl', naam: '   ', rol: 'user' }),
+      leesNieuwLid({
+        email: 'collega@klant.voorbeeld.nl',
+        naam: '   ',
+        rol: 'user',
+      }),
     ).toThrow(InvoerFout);
   });
 
   it('weigert een te lange naam', () => {
     expect(() =>
       leesNieuwLid({
-        email: 'collega@transdev.nl',
+        email: 'collega@klant.voorbeeld.nl',
         naam: 'x'.repeat(201),
         rol: 'user',
       }),
@@ -59,7 +63,7 @@ describe('leesNieuwLid', () => {
   it('weigert een onbekende rol', () => {
     expect(() =>
       leesNieuwLid({
-        email: 'collega@transdev.nl',
+        email: 'collega@klant.voorbeeld.nl',
         naam: 'Collega Naam',
         rol: 'superadmin',
       }),
@@ -69,7 +73,7 @@ describe('leesNieuwLid', () => {
   it('weigert de rol support — die wordt nooit via deze route gezet', () => {
     expect(() =>
       leesNieuwLid({
-        email: 'collega@transdev.nl',
+        email: 'collega@klant.voorbeeld.nl',
         naam: 'Collega Naam',
         rol: 'support',
       }),

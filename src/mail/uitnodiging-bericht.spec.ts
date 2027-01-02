@@ -17,7 +17,7 @@ const GEGEVENS: UitnodigingGegevens = {
   vragenlijstNaam: 'Jaarlijkse IT-risicovragenlijst',
   link: 'https://mcm2.example.nl/portal/survey/abc123',
   verlooptOp: '2026-09-01T12:00:00.000Z',
-  antwoordAan: 'contractmanagement@transdev.nl',
+  antwoordAan: 'contractmanagement@klant.voorbeeld.nl',
 };
 
 describe('stelUitnodigingSamen', () => {
@@ -33,7 +33,7 @@ describe('stelUitnodigingSamen', () => {
     it('stuurt antwoorden naar de opdrachtgever', () => {
       const bericht = stelUitnodigingSamen(GEGEVENS);
 
-      expect(bericht.antwoordAan).toBe('contractmanagement@transdev.nl');
+      expect(bericht.antwoordAan).toBe('contractmanagement@klant.voorbeeld.nl');
     });
 
     it('noemt de opdrachtgever in het onderwerp', () => {

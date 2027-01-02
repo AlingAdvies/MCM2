@@ -28,22 +28,26 @@ describe('leesTenantWijziging', () => {
   describe('geldige adressen', () => {
     it('neemt een gewoon adres over', () => {
       expect(
-        leesTenantWijziging({ antwoordEmail: 'contract@transdev.nl' }),
-      ).toEqual({ antwoordEmail: 'contract@transdev.nl' });
+        leesTenantWijziging({ antwoordEmail: 'contract@klant.voorbeeld.nl' }),
+      ).toEqual({ antwoordEmail: 'contract@klant.voorbeeld.nl' });
     });
 
     it('staat plusadressering toe', () => {
       // Hierop leunt de testopzet van het mailkanaal: één inbox, meerdere
       // onderscheidbare adressen.
       expect(
-        leesTenantWijziging({ antwoordEmail: 'contract+mcm2@transdev.nl' }),
-      ).toEqual({ antwoordEmail: 'contract+mcm2@transdev.nl' });
+        leesTenantWijziging({
+          antwoordEmail: 'contract+mcm2@klant.voorbeeld.nl',
+        }),
+      ).toEqual({ antwoordEmail: 'contract+mcm2@klant.voorbeeld.nl' });
     });
 
     it('haalt witruimte eromheen weg', () => {
       expect(
-        leesTenantWijziging({ antwoordEmail: '  contract@transdev.nl  ' }),
-      ).toEqual({ antwoordEmail: 'contract@transdev.nl' });
+        leesTenantWijziging({
+          antwoordEmail: '  contract@klant.voorbeeld.nl  ',
+        }),
+      ).toEqual({ antwoordEmail: 'contract@klant.voorbeeld.nl' });
     });
   });
 
@@ -52,7 +56,7 @@ describe('leesTenantWijziging', () => {
       ['zonder apenstaartje', 'geen-adres'],
       ['zonder domein', 'iemand@'],
       ['zonder punt in het domein', 'iemand@localhost'],
-      ['met een spatie erin', 'ie mand@transdev.nl'],
+      ['met een spatie erin', 'ie mand@klant.voorbeeld.nl'],
     ])('weigert een adres %s', (_omschrijving, waarde) => {
       expect(() => leesTenantWijziging({ antwoordEmail: waarde })).toThrow(
         InvoerFout,
@@ -71,7 +75,7 @@ describe('leesTenantWijziging', () => {
       // op in plaats van een leesbare melding bij het invoerveld.
       expect(() =>
         leesTenantWijziging({
-          antwoordEmail: `${'a'.repeat(250)}@transdev.nl`,
+          antwoordEmail: `${'a'.repeat(250)}@klant.voorbeeld.nl`,
         }),
       ).toThrow(InvoerFout);
     });
